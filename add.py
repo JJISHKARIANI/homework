@@ -1,7 +1,7 @@
-from book import Book
+from book import Book, engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
-Session = sessionmaker
+Session = sessionmaker(bind=engine)
 session = Session()
 
 book_1 = Book(title='1984', author='George Orwell',published_year=1949)
